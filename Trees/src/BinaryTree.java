@@ -43,6 +43,55 @@ public class BinaryTree {
         return root;
 
     }
+//    level ofer traversal but in  extra newline
+    public static void modifiedLevelOrderTraversal(TreeNode root){
+        if(root == null){
+            return;
+        }
+        // intial state
+        Queue<TreeNode> q = new LinkedList<>();
+        q.offer(root);
+        q.offer(null);
+        // null in q show that all nodes of current level are inside the queue
+
+        // main logic
+        while (!q.isEmpty()){
+            TreeNode front = q.poll();
+
+            if(front == null){
+                // it means all node from current printed
+                // shift to new line
+
+                System.out.println();
+
+                // coz all child nodes are already inside the quuee
+                // that's why we need to push a null separator
+                // to indicate the end or fish of the child level
+
+            if(!q.isEmpty()){
+                q.offer(null);
+            }
+
+
+            }
+            else {
+            // front != null
+                // valid node
+                System.out.print(front.data + ",");
+
+                //check if left child exist then push
+                if(front.left != null){
+                    q.offer(front.left);
+                }
+
+                // check if left child exist then push
+                if(front.right != null){
+                    q.offer(front.right);
+                }
+            }
+
+        }
+    }
     public static void levelOrderTraversal(TreeNode root){
         if(root == null){
             // can not print anything
@@ -72,11 +121,13 @@ public class BinaryTree {
 
 
     }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         TreeNode root = createTree(sc);
-        System.out.print("Level order traversal :");
-        levelOrderTraversal(root);
+//        System.out.print("Level order traversal :");
+//        levelOrderTraversal(root);
+        modifiedLevelOrderTraversal(root);
         sc.close();
 
     }
