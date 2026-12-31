@@ -122,12 +122,148 @@ public class BinaryTree {
 
     }
 
+
+    public  static void inorderTraversal(TreeNode root){
+        // base case
+        if(root == null){
+            return;
+        }
+//        inorder lnr
+        // L left sub tree recursion
+        inorderTraversal(root.left);
+        // N root node or current node
+        System.out.println(root.data);
+        // R Right Sub true
+        inorderTraversal(root.right);
+    }
+
+    public static void preOrderTraversal(TreeNode root){
+        // NLR
+        // base case
+        if(root == null){
+            return;
+        }
+        // N root node
+        System.out.println(root.data);
+        // Left tree
+        preOrderTraversal(root.left);
+        // Right tree
+        preOrderTraversal(root.right);
+    }
+
+    public static void postOrderTraversal(TreeNode root){
+        // base case
+        if(root == null){
+            return;
+        }
+        // // LRN
+        // left
+        postOrderTraversal(root.left);
+
+        // Right
+        postOrderTraversal(root.right);
+
+        // N root node
+        System.out.println(root.data);
+    }
+
+    public static void revPostOrderTraversal(TreeNode root){
+        // base case
+        if(root == null){
+            return;
+        }
+        // NRL
+        // N root node
+        System.out.println(root.data);
+
+        // R right node
+        revPostOrderTraversal(root.right);
+
+        // L Left node
+        revPostOrderTraversal(root.left);
+    }
+
+    public static void revPreOrderTraversal(TreeNode root){
+        // base case
+        if(root == null){
+            return;
+        }
+        // RLN
+        // R right node
+        revPreOrderTraversal(root.right);
+
+        // Left node
+        revPreOrderTraversal(root.left);
+        // N root node
+        System.out.println(root.data);
+    }
+    public static int countLeafNodes(TreeNode root){
+        // base case
+        if(root == null){
+            return 0;
+        }
+        // NLR LNR LRN
+        int currentNodeStatus = 0;
+        if(root.left == null && root.right == null){
+            currentNodeStatus++;
+        }
+        // ek case hum solve kare ge baki recurison
+
+        int leafNodeInLST = countLeafNodes(root.left);
+        int leafNodeInRST = countLeafNodes(root.right);
+
+        int ans = currentNodeStatus + leafNodeInLST + leafNodeInRST;
+        return ans;
+
+    }
+    public static boolean searchNode(TreeNode root , int target){
+        // base case
+        if(root == null){
+            return false;
+        }
+        // NLR
+        if(root.data == target){
+            // found
+            return true;
+        }
+        // but if current not target
+        // L
+        boolean leftKaAns = searchNode(root.left,target);
+//        if(leftKaAns == true){
+//            return true;
+//        }
+        // R
+        boolean rightKaAns = searchNode(root.right,target);
+//        if(rightKaAns == true){
+//            return true;
+//        }
+//        else{
+//            return false;
+//        }
+
+        // this approach will be work or tun do not answer ka or bi kar sakte ho
+        boolean finalAns = leftKaAns || rightKaAns;
+        return finalAns;
+
+
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         TreeNode root = createTree(sc);
 //        System.out.print("Level order traversal :");
 //        levelOrderTraversal(root);
-        modifiedLevelOrderTraversal(root);
+//        modifiedLevelOrderTraversal(root);
+//        inorderTraversal(root);
+//        preOrderTraversal(root);
+
+
+//         postOrderTraversal(root);
+//        revPostOrderTraversal(root);
+//        revPreOrderTraversal(root);
+//        System.out.println("Leaf Node :- " + countLeafNodes(root));
+        System.out.println("7 present or not : " + searchNode(root,7));
+
         sc.close();
 
     }
